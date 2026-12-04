@@ -8,6 +8,6 @@
     <NoWarn>$(NoWarn);CA1416;CS0649;CS0169</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\..\src\*.cs" />
+    <Compile Include="..\..\src\*.cs" Exclude="..\..\src\BugReport.cs" />
   </ItemGroup>
 </Project>
