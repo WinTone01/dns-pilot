@@ -1,0 +1,30 @@
+name: Windows build
+
+on:
+  push:
+    branches: [ci/windows-build]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish app
+        shell: pwsh
+        run: ./WinUI/publish.ps1
+
+      - name: Build installer
+        shell: powershell
+        run: ./installer/build-setup.ps1 -SkipPublish
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DNSPilot-Setup
+          path: dist/DNSPilot-Setup-*.exe
+          if-no-files-found: error
