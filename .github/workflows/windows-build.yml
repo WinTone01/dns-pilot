@@ -17,7 +17,9 @@ jobs:
 
       - name: Diagnostics smoke test
         shell: pwsh
-        run: dotnet run --project tools/NetCheckRun/NetCheckRun.csproj -c Release
+        run: |
+          dotnet run --project tools/NetCheckRun/NetCheckRun.csproj -c Release
+          dotnet run --project tools/NetCheckRun/NetCheckRun.csproj -c Release --no-build -- --erisim
 
       - name: Publish app
         shell: pwsh
