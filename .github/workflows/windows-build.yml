@@ -15,6 +15,10 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Diagnostics smoke test
+        shell: pwsh
+        run: dotnet run --project tools/NetCheckRun/NetCheckRun.csproj -c Release
+
       - name: Publish app
         shell: pwsh
         run: ./WinUI/publish.ps1
